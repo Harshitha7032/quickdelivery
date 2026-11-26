@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickKart - Instant Delivery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8f5;
+    color: #222;
+}
+
+header {
+    background: #087f5b;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #087f5b, #20b486);
+    color: white;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.search {
+    padding: 14px;
+    width: 80%;
+    max-width: 450px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.container {
+    padding: 40px 8%;
+}
+
+.container h2 {
+    margin-bottom: 25px;
+    color: #087f5b;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product .emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.product h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #087f5b;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+button {
+    background: #087f5b;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #065f46;
+}
+
+.cart {
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.cart h2 {
+    color: #087f5b;
+    margin-bottom: 15px;
+}
+
+.cart p {
+    margin: 10px 0;
+}
+
+footer {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛒 QuickKart</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">Cart 🛍️</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Everything You Need, Delivered Fast!</h1>
+    <p>Groceries and daily essentials delivered right to your doorstep.</p>
+    <input type="text" class="search"
+    id="search" placeholder="Search your products..."
+    oninput="searchProducts()">
+</section>
+
+<section class="container" id="products">
+    <h2>🛍️ Shop Our Products</h2>
+
+    <div class="products" id="productList">
+
+        <div class="product" data-name="Fresh Apples">
+            <div class="emoji">🍎</div>
+            <h3>Fresh Apples</h3>
+            <p>Fresh and juicy apples</p>
+            <div class="price">₹120</div>
+            <button onclick="addToCart('Fresh Apples',120)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Milk">
+            <div class="emoji">🥛</div>
+            <h3>Fresh Milk</h3>
+            <p>Farm fresh milk</p>
+            <div class="price">₹60</div>
+            <button onclick="addToCart('Fresh Milk',60)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Bread">
+            <div class="emoji">🍞</div>
+            <h3>Fresh Bread</h3>
+            <p>Soft and healthy bread</p>
+            <div class="price">₹45</div>
+            <button onclick="addToCart('Fresh Bread',45)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Vegetables">
+            <div class="emoji">🥦</div>
+            <h3>Vegetables</h3>
+            <p>Fresh green vegetables</p>
+            <div class="price">₹80</div>
+            <button onclick="addToCart('Vegetables',80)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Bananas">
+            <div class="emoji">🍌</div>
+            <h3>Bananas</h3>
+            <p>Fresh ripe bananas</p>
+            <div class="price">₹50</div>
+            <button onclick="addToCart('Bananas',50)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Cold Drinks">
+            <div class="emoji">🥤</div>
+            <h3>Cold Drinks</h3>
+            <p>Chilled refreshing drinks</p>
+            <div class="price">₹40</div>
+            <button onclick="addToCart('Cold Drinks',40)">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <div class="cart" id="cart">
+        <h2>🛒 Your Shopping Cart</h2>
+        <div id="cartItems">Your cart is empty.</div>
+        <h3 id="total">Total: ₹0</h3>
+        <br>
+        <button onclick="checkout()">Place Order</button>
+    </div>
+</section>
+
+<footer>
+    <h3>QuickKart - Instant Goods Delivery</h3>
+    <p>Fast Delivery | Fresh Products | Best Prices</p>
+    <p>© 2026 QuickKart. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+}
+
+function updateCart() {
+    let items = document.getElementById("cartItems");
+    items.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        items.innerHTML += `
+            <p>${item.name} - ₹${item.price}
+            <button onclick="removeItem(${index})">Remove</button>
+            </p>`;
+    });
+
+    if (cart.length === 0) {
+        items.innerHTML = "Your cart is empty.";
+    }
+
+    document.getElementById("total").innerText =
+        "Total: ₹" + total;
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function searchProducts() {
+    let value = document.getElementById("search")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".product").forEach(product => {
+        product.style.display =
+            product.dataset.name.toLowerCase().includes(value)
+            ? "block" : "none";
+    });
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Please add products to your cart!");
+        return;
+    }
+
+    alert("Thank you! Your demo order has been placed.");
+    cart = [];
+    total = 0;
+    updateCart();
+}
+</script>
+
+</body>
+</html>
